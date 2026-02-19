@@ -27,19 +27,22 @@ class CustomerSerializer(serializers.ModelSerializer):
 
 class InvoiceItemSerializer(serializers.ModelSerializer):
 
+    product_name = serializers.CharField(source = 'product.name', read_only = True)
     class Meta:
         model = InvoiceItem
-        fields = ['product', 'quantity', 'price']
-        read_only_fields = ['price']
+        fields = ['product', 'product_name', 'quantity', 'price','subtotal']
+        read_only_fields = ['price', 'subtotal']
 
 
 class InvoiceSerializer(serializers.ModelSerializer):
 
     items = InvoiceItemSerializer(many=True)
+    customer_name = serializers.CharField(source = 'customer.name', read_only = True)
+
 
     class Meta:
         model = Invoice
-        fields = ['id', 'invoice_number', 'customer', 'total_amount', 'items']
+        fields = ['id', 'invoice_number', 'customer', 'customer_name', 'total_amount', 'items']
         read_only_fields = ['invoice_number', 'total_amount']
 
     def create(self, validated_data):
