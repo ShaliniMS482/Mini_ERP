@@ -56,9 +56,9 @@ python manage.py runserver
 
 - POST /api/products/ - Create product
 
-- GET /api/products/<id>/ - Retrieve product
+- GET /api/products/id/ - Retrieve product
 
-- PUT /api/products/<id>/ - Update product
+- PUT /api/products/id/ - Update product
 
 2. **Customer**
 
